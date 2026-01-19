@@ -60,6 +60,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<VehiclesManagementContext>();
+    await dbContext.Database.MigrateAsync();
+}
+
 app.UseCors("Angular");
 
 app.UseHttpsRedirection();

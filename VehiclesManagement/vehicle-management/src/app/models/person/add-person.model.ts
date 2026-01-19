@@ -1,3 +1,3 @@
 export interface AddPerson {
-  name: string;
+  personName: string;
 }

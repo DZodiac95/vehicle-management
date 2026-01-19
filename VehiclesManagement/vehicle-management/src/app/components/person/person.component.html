@@ -1,0 +1,34 @@
+<div class="container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Person name</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (person of persons; track person.personName) {
+        <tr>
+          <td>{{ person.personName }}</td>
+          <td>
+            <input class="btn btn-info" type="button" value="Update" (click)="goToUpdatePerson(person.personId)"/>
+            <input class="btn btn-danger" type="button" value="Delete" (click)="deletePerson(person.personId)"/>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="2">There are no persons.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="row">
+    <div class="col-md-1">
+      <input class="btn btn-primary" type="button" value="Add new Person" (click)="goToAddPerson()"/>
+    </div>
+    <div class="col-md-1">
+      <input class="btn btn-success" type="button" value="Go to Vehicle" (click)="goToVehicle()"/>
+    </div>
+  </div>
+</div>

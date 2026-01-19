@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using VehiclesManagement.Business.Services;
 
 namespace VehiclesManagement.API.Api.Person
@@ -9,6 +10,7 @@ namespace VehiclesManagement.API.Api.Person
         {
         }
 
+        [Authorize]
         [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {

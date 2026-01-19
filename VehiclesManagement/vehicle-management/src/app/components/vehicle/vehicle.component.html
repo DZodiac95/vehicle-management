@@ -1,0 +1,38 @@
+<div class="container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Person Name</th>
+        <th scope="col">Vehicle Type</th>
+        <th scope="col">License Plate</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (vehicle of vehicles; track vehicle.vehicleId) {
+        <tr>
+          <td>{{ vehicle.personId }}</td>
+          <td>{{ vehicle.vehicleTypeId }}</td>
+          <td>{{ vehicle.vehicleLicensePlate }}</td>
+          <td>
+            <input class="btn btn-info" type="button" value="Update" (click)="goToUpdateVehicle(vehicle.vehicleId)"/>
+            <input class="btn btn-danger" type="button" value="Delete" (click)="deleteVehicle(vehicle.vehicleId)"/>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="4">There are no vehicles.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="row">
+    <div class="col-1">
+      <input class="btn btn-primary" type="button" value="Add new Vehicle" (click)="goToAddVehicle()"/>
+    </div>
+    <div class="col-1">
+      <input class="btn btn-success" type="button" value="Go to Person" (click)="goToPerson()"/>
+    </div>
+  </div>
+</div>

@@ -13,7 +13,7 @@ export class PersonService{
     constructor(private http: HttpClient) {}
 
     getAll(): Observable<Person[]> {
-        return this.http.get<Person[]>(this.baseUrl);
+        return this.http.get<Person[]>(`${this.baseUrl}/all`);
     }
 
     getById(id: string): Observable<Person> {

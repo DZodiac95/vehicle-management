@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using VehiclesManagement.Business.Services;
 using VehiclesManagement.Contract.Requests.Person;
 using VehiclesManagement.Contract.Responses;
@@ -11,6 +12,7 @@ namespace VehiclesManagement.API.Api.Person
         {
         }
 
+        [Authorize]
         [HttpPut]
         public async Task<ActionResult<PersonResponse>> UpdatePerson([FromBody] UpdatePersonRequest person)
         {

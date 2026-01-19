@@ -1,0 +1,24 @@
+<div class="container">
+    <form #f="ngForm" (ngSubmit)="addVehicle()">
+        <div class="form-group">
+            <label for="idPerson">Person</label>
+            <input name="personInput" [(ngModel)]="personId" type="text" class="form-control" id="idPerson" placeholder="Enter person id">
+        </div>
+        <div class="form-group">
+            <label for="idVehicleType">Name</label>
+            <input name="vehicleInput" [(ngModel)]="vehicleTypeId" type="text" class="form-control" id="idVehicleType" placeholder="Enter vehicle type id">
+        </div>
+        <div class="form-group">
+            <label for="idLicensePlate">License plate</label>
+            <input name="licensePlateInput" [(ngModel)]="licensePlate" type="text" class="form-control" id="idLicensePlate" placeholder="Enter license plate">
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <input class="btn btn-secondary" type="button" value="Back" (click)="backToVehicle()"/>
+            </div>
+        </div>
+    </form>
+</div>

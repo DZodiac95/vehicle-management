@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using VehiclesManagement.Business.Services;
 using VehiclesManagement.Contract.Requests.Vehicle;
 using VehiclesManagement.Contract.Responses;
@@ -11,6 +12,7 @@ namespace VehiclesManagement.API.Api.Vehicle
         {
         }
 
+        [Authorize]
         [HttpPost]
         [ProducesResponseType(typeof(VehicleResponse), StatusCodes.Status200OK)]
         public async Task<ActionResult<VehicleResponse>> AddVehicle([FromBody] AddVehicleRequest vehicle)

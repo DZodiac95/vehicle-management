@@ -13,7 +13,7 @@ export class VehicleService{
     constructor(private http: HttpClient) {}
 
     getAll(): Observable<Vehicle[]> {
-        return this.http.get<Vehicle[]>(this.baseUrl);
+        return this.http.get<Vehicle[]>(`${this.baseUrl}/all`);
     }
 
     getById(id: string): Observable<Vehicle> {
