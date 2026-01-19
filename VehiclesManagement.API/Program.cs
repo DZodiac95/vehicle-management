@@ -22,6 +22,7 @@ builder.Services.AddDbContext<VehiclesManagementContext>(options =>
 
 builder.Services.AddScoped<IPersonService, PersonService>();
 builder.Services.AddScoped<IVehicleService, VehicleService>();
+builder.Services.AddScoped<IVehicleTypeService, VehicleTypeService>();
 builder.Services.AddScoped<JWTGenerator>();
 
 builder.Services.AddCors(options =>

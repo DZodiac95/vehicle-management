@@ -59,8 +59,12 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<List<VehicleResponse>> SearchVehicles(string input)
         {
-            var vehicles = await _context.Vehicles.FindAsync(input);
-            return _mapper.Map<List<VehicleResponse>>(vehicles);
+            var vehicles = await _context.Vehicles.ToListAsync();
+            if(!string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input))
+            {
+                vehicles = vehicles.Where(v => v.VehicleLicensePlate.Contains(input)).ToList();
+            }
+                return _mapper.Map<List<VehicleResponse>>(vehicles);
         }
 
         

@@ -14,7 +14,7 @@ namespace VehiclesManagement.API.Api.Vehicle
         [Authorize]
         [HttpGet("all")]
         [ProducesResponseType(typeof(List<VehicleResponse>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<VehicleResponse>> GetAllVehicle()
+        public async Task<ActionResult<List<VehicleResponse>>> GetAllVehicle()
         {
             var vehicles = await _vehicleService.GetVehicles();
             return Ok(vehicles);

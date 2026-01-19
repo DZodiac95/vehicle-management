@@ -20,8 +20,8 @@ export class VehicleService{
         return this.http.get<Vehicle>(`${this.baseUrl}/${id}`);
     }
 
-    search(input: string): Observable<Vehicle> {
-        return this.http.get<Vehicle>(`${this.baseUrl}/search/${input}`);
+    search(input: string): Observable<Vehicle[]> {
+        return this.http.get<Vehicle[]>(`${this.baseUrl}/search/${input}`);
     }
 
     add(request: AddVehicle): Observable<Vehicle> {
