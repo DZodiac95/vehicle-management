@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VehiclesManagement.Contract\VehiclesManagement.Contract.csproj" />
+    <ProjectReference Include="..\VehiclesManagement.Persistence\VehiclesManagement.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

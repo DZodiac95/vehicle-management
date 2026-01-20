@@ -1,69 +1,74 @@
 ﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+using FluentValidation;
 using VehiclesManagement.Business.CustomExceptions;
+using VehiclesManagement.Business.Helper;
 using VehiclesManagement.Contract.Requests.Person;
 using VehiclesManagement.Contract.Responses;
 using VehiclesManagement.Contract.Validators;
-using VehiclesManagement.Data.Models;
+using VehiclesManagement.Persistence.Models;
+using VehiclesManagement.Repository.Interfaces;
 
 namespace VehiclesManagement.Business.Services
 {
     public class PersonService : IPersonService
     {
-        private readonly VehiclesManagementContext _context;
         private readonly IMapper _mapper;
-        public PersonService(VehiclesManagementContext context, IMapper mapper) { 
-            _context = context;
+        private readonly IPersonRepository _personRepository;
+        public PersonService(IMapper mapper, IPersonRepository personRepository) {
             _mapper = mapper;
+            _personRepository = personRepository;
         }
 
-        public async Task<PersonResponse> AddPerson(AddPersonRequest p)
+        public async Task AddPerson(AddPersonRequest p)
         {
-            var person = _mapper.Map<Person>(p);
-            _context.Persons.Add(person);
-            await _context.SaveChangesAsync();
-            return _mapper.Map<PersonResponse>(person);
-        }
-
-        public async Task<PersonResponse> UpdatePerson(UpdatePersonRequest p)
-        {
-            var validator = new PersonValidator();
+            var validator = new AddPersonValidator();
             var result = validator.Validate(p);
             if (result.IsValid)
             {
-                var person = await _context.Persons.FindAsync(p.personId) ?? throw new NotFoundException("Person not found!");
-                _mapper.Map(p, person);
-                await _context.SaveChangesAsync();
-                return _mapper.Map<PersonResponse>(person);
+                var person = _mapper.Map<Person>(p);
+                await _personRepository.AddAsync(person);
+                await _personRepository.SaveChangesAsync();
             }
             else
             {
-                List<string> invalidFields = [];
-                foreach (var failure in result.Errors)
-                {
-                    invalidFields.Add(failure.ErrorMessage);
-                }
+                ServiceHelper.HandlingException(result);
+            }
+        }
 
-                throw new InvalidDataException(string.Join(",", invalidFields));
+        public async Task UpdatePerson(UpdatePersonRequest p)
+        {
+            var validator = new UpdatePersonValidator();
+            var result = validator.Validate(p);
+            if (result.IsValid)
+            {
+                var person = await _personRepository.GetByIdAsync(p.personId) ?? throw new PersonNotFoundException("Person not found!");
+                _mapper.Map(p, person);
+                _personRepository.Update(person);
+                await _personRepository.SaveChangesAsync();
+            }
+            else
+            {
+                ServiceHelper.HandlingException(result);
             }
         }
 
         public async Task DeletePerson(Guid personId)
         {
-            var p = await _context.Persons.FindAsync(personId) ?? throw new NotFoundException("Person not found!");
-            _context.Persons.Remove(p);
-            await _context.SaveChangesAsync();
+            var p = await _personRepository.GetByIdAsync(personId) ?? throw new PersonNotFoundException("Person not found!");
+            _personRepository.Remove(p);
+            await _personRepository.SaveChangesAsync();
+            
         }
 
         public async Task<List<PersonResponse>> GetPersons()
         {
-            var persons = await _context.Persons.ToListAsync();
+            var persons = await _personRepository.GetAllAsync();
             return _mapper.Map<List<PersonResponse>>(persons);
         }
 
         public async Task<PersonResponse> GetPersonById(Guid personId)
         {
-            var person = await _context.Persons.FindAsync(personId) ?? throw new NotFoundException("Person not found!");
+            var person = await _personRepository.GetByIdAsync(personId) ?? throw new PersonNotFoundException("Person not found!");
             return _mapper.Map<PersonResponse>(person);
         }
     }

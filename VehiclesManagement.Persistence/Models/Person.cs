@@ -1,4 +1,4 @@
-﻿namespace VehiclesManagement.Data.Models;
+﻿namespace VehiclesManagement.Persistence.Models;
 
 public partial class Person
 {

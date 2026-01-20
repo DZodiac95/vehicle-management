@@ -1,4 +1,8 @@
 ﻿namespace VehiclesManagement.Contract.Requests.Login
 {
-    public record LoginRequest(string Username, string Password);
+    public class LoginRequest
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+    }
 }

@@ -3,15 +3,19 @@ using VehiclesManagement.Contract.Requests.Person;
 
 namespace VehiclesManagement.Contract.Validators
 {
-    public class PersonValidator : AbstractValidator<UpdatePersonRequest>
+    public class AddPersonValidator : AbstractValidator<AddPersonRequest>
     {
-        public PersonValidator()
+        public AddPersonValidator()
         {
-            RuleFor(person => person.personName)
-                .NotEmpty()
-                .NotNull()
-                .Must(name => !name.Any(char.IsNumber))
-                .WithMessage("Person name must not contain number!");
+            RuleFor(person => person.personName).ValidPersonName();
+        }
+    }
+
+    public class UpdatePersonValidator : AbstractValidator<UpdatePersonRequest>
+    {
+        public UpdatePersonValidator()
+        {
+            RuleFor(person => person.personName).ValidPersonName();
         }
     }
 }

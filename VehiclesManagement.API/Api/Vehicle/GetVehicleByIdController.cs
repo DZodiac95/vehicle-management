@@ -23,7 +23,7 @@ namespace VehiclesManagement.API.Api.Vehicle
                 var vehicle = await _vehicleService.GetVehicleById(id);
                 return Ok(vehicle);
             }
-            catch (NotFoundException ex)
+            catch (VehicleNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

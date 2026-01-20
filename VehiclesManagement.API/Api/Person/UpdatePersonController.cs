@@ -13,18 +13,19 @@ namespace VehiclesManagement.API.Api.Person
         {
         }
 
+        [Authorize]
         [HttpPut]
-        [ProducesResponseType(typeof(PersonResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<PersonResponse>> UpdatePerson([FromBody] UpdatePersonRequest person)
+        public async Task<ActionResult> UpdatePerson([FromBody] UpdatePersonRequest person)
         {
             try
             {
-                var updatedPerson = await _personService.UpdatePerson(person);
-                return Ok(updatedPerson);
+                await _personService.UpdatePerson(person);
+                return Ok();
             }
-            catch (NotFoundException ex)
+            catch (PersonNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

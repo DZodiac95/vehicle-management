@@ -3,17 +3,20 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using VehiclesManagement.Data.Models;
+using VehiclesManagement.Persistence.Models;
 
 #nullable disable
 
-namespace VehiclesManagement.Data.Migrations
+namespace VehiclesManagement.Persistence.Migrations
 {
     [DbContext(typeof(VehiclesManagementContext))]
-    partial class VehiclesManagementContextModelSnapshot : ModelSnapshot
+    [Migration("20260119135327_RunDatabaseScript")]
+    partial class RunDatabaseScript
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -22,7 +25,7 @@ namespace VehiclesManagement.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.Person", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.Person", b =>
                 {
                     b.Property<Guid>("PersonId")
                         .HasColumnType("uniqueidentifier");
@@ -37,7 +40,7 @@ namespace VehiclesManagement.Data.Migrations
                     b.ToTable("Persons");
                 });
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.Vehicle", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.Vehicle", b =>
                 {
                     b.Property<Guid>("VehicleId")
                         .HasColumnType("uniqueidentifier");
@@ -62,7 +65,7 @@ namespace VehiclesManagement.Data.Migrations
                     b.ToTable("Vehicles");
                 });
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.VehicleType", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.VehicleType", b =>
                 {
                     b.Property<Guid>("VehicleTypeId")
                         .HasColumnType("uniqueidentifier");
@@ -77,14 +80,14 @@ namespace VehiclesManagement.Data.Migrations
                     b.ToTable("VehicleTypes");
                 });
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.Vehicle", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.Vehicle", b =>
                 {
-                    b.HasOne("VehiclesManagement.Data.Models.Person", "Person")
+                    b.HasOne("VehiclesManagement.Persistence.Models.Person", "Person")
                         .WithMany("Vehicles")
                         .HasForeignKey("PersonId")
                         .HasConstraintName("FK__Vehicles__Person__4E88ABD4");
 
-                    b.HasOne("VehiclesManagement.Data.Models.VehicleType", "VehicleType")
+                    b.HasOne("VehiclesManagement.Persistence.Models.VehicleType", "VehicleType")
                         .WithMany("Vehicles")
                         .HasForeignKey("VehicleTypeId")
                         .HasConstraintName("FK__Vehicles__Vehicl__4F7CD00D");
@@ -94,12 +97,12 @@ namespace VehiclesManagement.Data.Migrations
                     b.Navigation("VehicleType");
                 });
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.Person", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.Person", b =>
                 {
                     b.Navigation("Vehicles");
                 });
 
-            modelBuilder.Entity("VehiclesManagement.Data.Models.VehicleType", b =>
+            modelBuilder.Entity("VehiclesManagement.Persistence.Models.VehicleType", b =>
                 {
                     b.Navigation("Vehicles");
                 });

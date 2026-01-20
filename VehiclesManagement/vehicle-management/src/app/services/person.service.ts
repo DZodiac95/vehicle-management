@@ -20,12 +20,12 @@ export class PersonService{
         return this.http.get<Person>(`${this.baseUrl}/${id}`);
     }
 
-    add(request: AddPerson): Observable<Person> {
-        return this.http.post<Person>(this.baseUrl, request);
+    add(request: AddPerson): Observable<void> {
+        return this.http.post<void>(this.baseUrl, request);
     }
 
-    update(request: UpdatePerson): Observable<Person> {
-        return this.http.put<Person>(this.baseUrl, request);
+    update(request: UpdatePerson): Observable<void> {
+        return this.http.put<void>(this.baseUrl, request);
     }
 
     delete(id: string): Observable<void> {

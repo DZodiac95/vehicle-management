@@ -4,7 +4,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using VehiclesManagement.Business.Generator;
 using VehiclesManagement.Business.Services;
-using VehiclesManagement.Data.Models;
+using VehiclesManagement.Persistence.Models;
+using VehiclesManagement.Repository.Implementations;
+using VehiclesManagement.Repository.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 var jwtSettings = builder.Configuration.GetSection("Jwt");
@@ -13,27 +15,18 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddAutoMapper(cfg => { },
-    typeof(VehiclesManagement.Data.Profiles.Person.PersonProfile).Assembly,
-    typeof(VehiclesManagement.Data.Profiles.Vehicle.VehicleProfile).Assembly);
-
+    typeof(VehiclesManagement.Persistence.Profiles.Person.PersonProfile).Assembly,
+    typeof(VehiclesManagement.Persistence.Profiles.Vehicle.VehicleProfile).Assembly);
 builder.Services.AddDbContext<VehiclesManagementContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
-
 builder.Services.AddScoped<IPersonService, PersonService>();
 builder.Services.AddScoped<IVehicleService, VehicleService>();
 builder.Services.AddScoped<IVehicleTypeService, VehicleTypeService>();
+builder.Services.AddScoped<IPersonRepository, PersonRepository>();
+builder.Services.AddScoped<IVehicleRepository, VehicleRepository>();
+builder.Services.AddScoped<IVehicleTypeRepository, VehicleTypeRepository>();
 builder.Services.AddScoped<JWTGenerator>();
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("Angular",
-        policy => policy
-            .WithOrigins("http://localhost:4200")
-            .AllowAnyHeader()
-            .AllowAnyMethod());
-});
-
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -50,6 +43,14 @@ builder.Services
                 Encoding.UTF8.GetBytes(jwtSettings["Key"]!))
         };
     });
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Angular",
+        policy => policy
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 builder.Services.AddAuthorization();
 

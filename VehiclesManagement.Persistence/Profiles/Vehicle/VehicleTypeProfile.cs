@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using VehiclesManagement.Contract.Responses;
-using VehiclesManagement.Data.Models;
+using VehiclesManagement.Persistence.Models;
 
-namespace VehiclesManagement.Data.Profiles.Vehicle
+namespace VehiclesManagement.Persistence.Profiles.Vehicle
 {
     internal class VehicleTypeProfile : Profile
     {

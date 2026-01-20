@@ -11,8 +11,8 @@
     <tbody>
       @for (vehicle of vehicles; track vehicle.vehicleId) {
         <tr>
-          <td>{{ vehicle.personId }}</td>
-          <td>{{ vehicle.vehicleTypeId }}</td>
+          <td>{{ vehicle.personName }}</td>
+          <td>{{ vehicle.vehicleTypeName }}</td>
           <td>{{ vehicle.vehicleLicensePlate }}</td>
           <td>
             <input class="btn btn-info" type="button" value="Update" (click)="goToUpdateVehicle(vehicle.vehicleId)"/>
@@ -28,17 +28,21 @@
   </table>
 
   <div class="row">
-    <div class="col">
-      <input class="btn btn-primary" type="button" value="Add new Vehicle" (click)="goToAddVehicle()"/>
+    <div class="mb-3 row">
+      <div class="col">
+        <input name="searchText" class="form-control" type="text" [(ngModel)]="searchText" placeholder="Search vehicle by license plate"/>
+      </div>
+      <div class="col">
+        <input class="btn btn-info" type="button" value="Search" (click)="searchVehicle()"/>
+      </div>
     </div>
-    <div class="col">
-      <input name="searchText" class="form-control" type="text" [(ngModel)]="searchText" placeholder="Search vehicle by license plate"/>
-      <input class="btn btn-info" type="button" value="Search" (click)="searchVehicle()"/>
-    </div>
-    <div class="col">
+    <div class="mb-3">
       <input class="btn btn-secondary" type="button" value="Reset search results" (click)="getAllVehicle()"/>
     </div>
-    <div class="col">
+    <div class="mb-3">
+      <input class="btn btn-primary" type="button" value="Add new Vehicle" (click)="goToAddVehicle()"/>
+    </div>
+    <div class="mb-3">
       <input class="btn btn-success" type="button" value="Go to Person" (click)="goToPerson()"/>
     </div>
   </div>

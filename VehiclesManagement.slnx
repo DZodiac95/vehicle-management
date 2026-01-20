@@ -2,7 +2,8 @@
   <Project Path="VehiclesManagement.API/VehiclesManagement.API.csproj" />
   <Project Path="VehiclesManagement.Business/VehiclesManagement.Business.csproj" />
   <Project Path="VehiclesManagement.Contract/VehiclesManagement.Contract.csproj" Id="6912d106-969b-4bda-bb60-953101af9967" />
-  <Project Path="VehiclesManagement.Data/VehiclesManagement.Data.csproj" />
+  <Project Path="VehiclesManagement.Persistence/VehiclesManagement.Persistence.csproj" />
+  <Project Path="VehiclesManagement.Repository/VehiclesManagement.Repository.csproj" Id="9bb89262-d36f-412d-8931-503dd828709d" />
   <Project Path="VehiclesManagement.Test/VehiclesManagement.Test.csproj" Id="66c4af7a-b677-4e48-8ef3-419851793bb2" />
   <Project Path="VehiclesManagement/VehiclesManagement.csproj" />
 </Solution>

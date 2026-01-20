@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Business.Services;
 using VehiclesManagement.Contract.Requests.Person;
-using VehiclesManagement.Contract.Responses;
 
 namespace VehiclesManagement.API.Api.Person
 {
@@ -14,11 +14,24 @@ namespace VehiclesManagement.API.Api.Person
 
         [Authorize]
         [HttpPost]
-        [ProducesResponseType(typeof(PersonResponse), StatusCodes.Status200OK)]
-        public async Task<ActionResult<PersonResponse>> AddPerson([FromBody]AddPersonRequest person)
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult> AddPerson([FromBody]AddPersonRequest person)
         {
-            var addedPerson = await _personService.AddPerson(person);
-            return Ok(addedPerson);
+            try
+            {
+                await _personService.AddPerson(person);
+                return Ok();
+            }
+            catch (PersonNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (InvalidDataException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

@@ -1,4 +1,7 @@
 ﻿namespace VehiclesManagement.Contract.Requests.Person
 {
-    public record AddPersonRequest(string personName);
+    public class AddPersonRequest
+    {
+        public string personName { get; set; }
+    }
 }

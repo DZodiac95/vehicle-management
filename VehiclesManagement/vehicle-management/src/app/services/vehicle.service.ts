@@ -24,12 +24,12 @@ export class VehicleService{
         return this.http.get<Vehicle[]>(`${this.baseUrl}/search/${input}`);
     }
 
-    add(request: AddVehicle): Observable<Vehicle> {
-        return this.http.post<Vehicle>(this.baseUrl, request);
+    add(request: AddVehicle): Observable<void> {
+        return this.http.post<void>(this.baseUrl, request);
     }
 
-    update(request: UpdateVehicle): Observable<Vehicle> {
-        return this.http.put<Vehicle>(this.baseUrl, request);
+    update(request: UpdateVehicle): Observable<void> {
+        return this.http.put<void>(this.baseUrl, request);
     }
 
     delete(id: string): Observable<void> {

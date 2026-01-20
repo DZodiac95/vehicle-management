@@ -1,25 +1,21 @@
 ﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using VehiclesManagement.Contract.Responses;
-using VehiclesManagement.Data.Models;
+using VehiclesManagement.Repository.Interfaces;
 
 namespace VehiclesManagement.Business.Services
 {
     public class VehicleTypeService : IVehicleTypeService
     {
-        private readonly VehiclesManagementContext _context;
         private readonly IMapper _mapper;
-        public VehicleTypeService(VehiclesManagementContext context, IMapper mapper)
+        private readonly IVehicleTypeRepository _vehicleTypeRepository;
+        public VehicleTypeService(IMapper mapper, IVehicleTypeRepository vehicleTypeRepository)
         {
-            _context = context;
             _mapper = mapper;
+            _vehicleTypeRepository = vehicleTypeRepository;
         }
         public async Task<List<VehicleTypeResponse>> GetAllVehicleTypes()
         {
-            var types = await _context.VehicleTypes.ToListAsync();
+            var types = await _vehicleTypeRepository.GetAllAsync();
             return _mapper.Map<List<VehicleTypeResponse>>(types);
         }
     }

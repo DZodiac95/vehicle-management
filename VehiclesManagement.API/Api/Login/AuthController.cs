@@ -10,16 +10,21 @@ namespace VehiclesManagement.API.Api.Login
     public class AuthController : ControllerBase
     {
         private readonly JWTGenerator _jwt;
+        private readonly IConfiguration _configuration;
 
-        public AuthController(JWTGenerator jwt)
+        public AuthController(JWTGenerator jwt, IConfiguration configuration)
         {
             _jwt = jwt;
+            _configuration = configuration;
         }
 
         [HttpPost("login")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public ActionResult<AuthResponse> Login(LoginRequest request)
         {
-            if (request.Username != "zodiac" || request.Password != "123456")
+            var loginCredentials = _configuration.GetSection("LoginCredentials");
+            if (request.Username != loginCredentials["Username"] || request.Password != loginCredentials["Password"])
                 return Unauthorized();
 
             var token = _jwt.GenerateToken(Guid.NewGuid(), request.Username);

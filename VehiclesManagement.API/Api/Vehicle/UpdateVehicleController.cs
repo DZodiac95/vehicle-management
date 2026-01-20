@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Business.Services;
 using VehiclesManagement.Contract.Requests.Vehicle;
-using VehiclesManagement.Contract.Responses;
 
 namespace VehiclesManagement.API.Api.Vehicle
 {
@@ -15,18 +14,23 @@ namespace VehiclesManagement.API.Api.Vehicle
 
         [Authorize]
         [HttpPut]
-        [ProducesResponseType(typeof(VehicleResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<VehicleResponse>> UpdateVehicle([FromBody] UpdateVehicleRequest vehicle)
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult> UpdateVehicle([FromBody] UpdateVehicleRequest vehicle)
         {
             try
             {
-                var updatedVehicle = await _vehicleService.UpdateVehicle(vehicle);
-                return Ok(updatedVehicle);
+                await _vehicleService.UpdateVehicle(vehicle);
+                return Ok();
             }
-            catch (NotFoundException ex)
+            catch (VehicleNotFoundException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (InvalidDataException ex)
+            {
+                return BadRequest(ex.Message);
             }
         }
     }

@@ -21,17 +21,17 @@ export class PersonDetailComponent implements OnInit{
 
     addPerson(){
         if(this.id){
-            this.personService.update({personId: this.id, personName: this.name}).subscribe(person => {
-                if(person){
-                    alert("Person updated!")
+            this.personService.update({personId: this.id, personName: this.name}).subscribe(
+                () => {
+                    alert("Person updated!");
                     this.backToPerson();
-                }
-            });
+                }, 
+                (error) => {
+                    alert(error.error);
+                });
         }else{
-            this.personService.add({personName: this.name}).subscribe(person => {
-                if(person){
-                    this.backToPerson();
-                }
+            this.personService.add({personName: this.name}).subscribe(() => {
+                this.backToPerson();
             });
         }
     }

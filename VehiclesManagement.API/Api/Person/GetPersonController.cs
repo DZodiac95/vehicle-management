@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Business.Services;
 using VehiclesManagement.Contract.Responses;
-using PersonObject = VehiclesManagement.Data.Models.Person;
 
 namespace VehiclesManagement.API.Api.Person
 {
@@ -14,7 +14,8 @@ namespace VehiclesManagement.API.Api.Person
 
         [Authorize]
         [HttpGet("{id:guid}")]
-        [ProducesResponseType(typeof(PersonObject), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(PersonResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<PersonResponse>> GetPerson(Guid id)
         {
             try
@@ -22,7 +23,7 @@ namespace VehiclesManagement.API.Api.Person
                 var person = await _personService.GetPersonById(id);
                 return Ok(person);
             }
-            catch (Exception ex)
+            catch (PersonNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

@@ -1,8 +1,8 @@
 <div class="container">
     <form #f="ngForm" (ngSubmit)="addVehicle()">
-        <div class="form-group">
+        <div class="mb-3">
             <label for="idPerson">Person</label>
-            <select id="idPerson" name="personInput" [(ngModel)]="personId" title="Choose person">
+            <select class="form-select"  id="idPerson" name="personInput" [(ngModel)]="personId" title="Choose person">
                 @for (person of persons; track person.personId) {
                     <option [ngValue]="person.personId">
                         {{ person.personName }}
@@ -10,9 +10,9 @@
                 } @empty {}
             </select>
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <label for="idVehicleType">Vehicle Type</label>
-            <select id="idVehicleType" name="vehicleTypeInput" [(ngModel)]="vehicleTypeId" title="Choose vehicle type">
+            <select class="form-select" id="idVehicleType" name="vehicleTypeInput" [(ngModel)]="vehicleTypeId" title="Choose vehicle type">
                 @for (type of vehicleTypes; track type.vehicleTypeId) {
                     <option [ngValue]="type.vehicleTypeId">
                         {{ type.vehicleTypeName }}
@@ -20,7 +20,7 @@
                 } @empty {}
             </select>
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <label for="idLicensePlate">License plate</label>
             <input name="licensePlateInput" [(ngModel)]="licensePlate" type="text" class="form-control" id="idLicensePlate" placeholder="Enter license plate">
         </div>

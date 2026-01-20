@@ -1,4 +1,9 @@
 ﻿namespace VehiclesManagement.Contract.Requests.Vehicle
 {
-    public record AddVehicleRequest(Guid personId, Guid vehicleTypeId, string vehicleLicensePlate);
+    public class AddVehicleRequest
+    {
+        public Guid personId {  get; set; }
+        public Guid vehicleTypeId { get; set; }
+        public string vehicleLicensePlate { get; set; }
+    }
 }

@@ -7,7 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VehiclesManagement.Data\VehiclesManagement.Data.csproj" />
+    <ProjectReference Include="..\VehiclesManagement.Persistence\VehiclesManagement.Persistence.csproj" />
+    <ProjectReference Include="..\VehiclesManagement.Repository\VehiclesManagement.Repository.csproj" />
   </ItemGroup>
 
 </Project>

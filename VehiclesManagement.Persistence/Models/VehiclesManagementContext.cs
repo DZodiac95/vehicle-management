@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-namespace VehiclesManagement.Data.Models;
+namespace VehiclesManagement.Persistence.Models;
 
 public partial class VehiclesManagementContext : DbContext
 {

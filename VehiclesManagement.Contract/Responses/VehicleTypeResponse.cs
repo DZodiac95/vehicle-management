@@ -4,6 +4,5 @@
     {
         public Guid VehicleTypeId { get; set; }
         public string VehicleTypeName { get; set; }
-        public VehicleTypeResponse() { }
     }
 }

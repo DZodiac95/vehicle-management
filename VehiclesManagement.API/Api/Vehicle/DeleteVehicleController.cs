@@ -23,7 +23,7 @@ namespace VehiclesManagement.API.Api.Vehicle
                 await _vehicleService.DeleteVehicle(id);
                 return Ok();
             }
-            catch (NotFoundException ex)
+            catch (VehicleNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

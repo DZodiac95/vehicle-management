@@ -53,19 +53,19 @@ export class VehicleDetailComponent implements OnInit{
             this.vehicleService.update({vehicleId: this.id, 
                 personId: this.personId, 
                 vehicleTypeId: this.vehicleTypeId, 
-                vehicleLicensePlate: this.licensePlate}).subscribe(vehicle => {
-                if(vehicle){
-                    alert("Vehicle updated!")
+                vehicleLicensePlate: this.licensePlate}).subscribe(
+                    () => {
+                    alert("Vehicle updated!");
                     this.backToVehicle();
-                }
+            }, 
+            (error) => {
+                alert(error.error);
             });
         }else{
             this.vehicleService.add({personId: this.personId, 
                 vehicleTypeId: this.vehicleTypeId, 
-                vehicleLicensePlate: this.licensePlate}).subscribe(person => {
-                if(person){
-                    this.backToVehicle();
-                }
+                vehicleLicensePlate: this.licensePlate}).subscribe(() => {
+                this.backToVehicle();
             });
         }
     }

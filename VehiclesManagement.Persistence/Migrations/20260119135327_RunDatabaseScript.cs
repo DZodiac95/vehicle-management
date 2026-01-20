@@ -1,9 +1,8 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace VehiclesManagement.Data.Migrations
+namespace VehiclesManagement.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class RunDatabaseScript : Migration

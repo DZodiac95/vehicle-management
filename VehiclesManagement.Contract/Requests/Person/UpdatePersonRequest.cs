@@ -1,6 +1,8 @@
 ﻿namespace VehiclesManagement.Contract.Requests.Person
 {
-    public record UpdatePersonRequest(
-        Guid personId,
-        string personName);
+    public class UpdatePersonRequest
+    {
+        public Guid personId { get; set; }
+        public string personName { get; set; }
+    }
 }
