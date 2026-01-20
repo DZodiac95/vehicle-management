@@ -14,8 +14,15 @@ namespace VehiclesManagement.API.Api.Person
         [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {
-            await _personService.DeletePerson(id);
-            return Ok();
+            try
+            {
+                await _personService.DeletePerson(id);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
     }
 }

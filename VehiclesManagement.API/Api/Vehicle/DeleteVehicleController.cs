@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Business.Services;
+using VehiclesManagement.Contract.Responses;
 
 namespace VehiclesManagement.API.Api.Vehicle
 {
@@ -12,10 +14,19 @@ namespace VehiclesManagement.API.Api.Vehicle
 
         [Authorize]
         [HttpDelete("{id:guid}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> DeleteVehicle(Guid id)
         {
-            await _vehicleService.DeleteVehicle(id);
-            return Ok();
+            try
+            {
+                await _vehicleService.DeleteVehicle(id);
+                return Ok();
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
     }
 }

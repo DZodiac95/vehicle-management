@@ -17,10 +17,15 @@ namespace VehiclesManagement.API.Api.Person
         [ProducesResponseType(typeof(PersonObject), StatusCodes.Status200OK)]
         public async Task<ActionResult<PersonResponse>> GetPerson(Guid id)
         {
-            var person = await _personService.GetPersonById(id);
-            if (person is null)
-                return NotFound();
-            return Ok(person);
+            try
+            {
+                var person = await _personService.GetPersonById(id);
+                return Ok(person);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
     }
 }

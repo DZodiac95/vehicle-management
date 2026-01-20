@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Contract.Requests.Person;
 using VehiclesManagement.Contract.Responses;
+using VehiclesManagement.Contract.Validators;
 using VehiclesManagement.Data.Models;
 
 namespace VehiclesManagement.Business.Services
@@ -25,21 +27,31 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<PersonResponse> UpdatePerson(UpdatePersonRequest p)
         {
-            var person = await _context.Persons.FindAsync(p.personId);
-            if (person is null)
-                return null;
-            _mapper.Map(p, person);
-            await _context.SaveChangesAsync();
-            return _mapper.Map<PersonResponse>(person);
+            var validator = new PersonValidator();
+            var result = validator.Validate(p);
+            if (result.IsValid)
+            {
+                var person = await _context.Persons.FindAsync(p.personId) ?? throw new NotFoundException("Person not found!");
+                _mapper.Map(p, person);
+                await _context.SaveChangesAsync();
+                return _mapper.Map<PersonResponse>(person);
+            }
+            else
+            {
+                List<string> invalidFields = [];
+                foreach (var failure in result.Errors)
+                {
+                    invalidFields.Add(failure.ErrorMessage);
+                }
+
+                throw new InvalidDataException(string.Join(",", invalidFields));
+            }
         }
 
         public async Task DeletePerson(Guid personId)
         {
-            var p = await _context.Persons.FindAsync(personId);
-            if (p != null) {
-                _context.Persons.Remove(p);
-            }
-
+            var p = await _context.Persons.FindAsync(personId) ?? throw new NotFoundException("Person not found!");
+            _context.Persons.Remove(p);
             await _context.SaveChangesAsync();
         }
 
@@ -51,7 +63,7 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<PersonResponse> GetPersonById(Guid personId)
         {
-            var person = await _context.Persons.FindAsync(personId);
+            var person = await _context.Persons.FindAsync(personId) ?? throw new NotFoundException("Person not found!");
             return _mapper.Map<PersonResponse>(person);
         }
     }

@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
-using System;
+using VehiclesManagement.Business.CustomExceptions;
 using VehiclesManagement.Contract.Requests.Vehicle;
 using VehiclesManagement.Contract.Responses;
 using VehiclesManagement.Data.Models;
@@ -26,9 +26,7 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<VehicleResponse> UpdateVehicle(UpdateVehicleRequest v)
         {
-            var vehicle = await _context.Vehicles.FindAsync(v.vehicleId);
-            if (vehicle is null)
-                return null;
+            var vehicle = await _context.Vehicles.FindAsync(v.vehicleId) ?? throw new NotFoundException("Vehicle not found!");
             _mapper.Map(v, vehicle);
             await _context.SaveChangesAsync();
             return _mapper.Map<VehicleResponse>(vehicle);
@@ -36,12 +34,8 @@ namespace VehiclesManagement.Business.Services
 
         public async Task DeleteVehicle(Guid vehicleId)
         {
-            var v = await _context.Vehicles.FindAsync(vehicleId);
-            if (v != null)
-            {
-                _context.Vehicles.Remove(v);
-            }
-
+            var v = await _context.Vehicles.FindAsync(vehicleId) ?? throw new NotFoundException("Vehicle not found!");
+            _context.Vehicles.Remove(v);
             await _context.SaveChangesAsync();
         }
 
@@ -53,7 +47,7 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<VehicleResponse> GetVehicleById(Guid vehicleId)
         {
-            var vehicle = await _context.Vehicles.FindAsync(vehicleId);
+            var vehicle = await _context.Vehicles.FindAsync(vehicleId) ?? throw new NotFoundException("Vehicle not found!");
             return _mapper.Map<VehicleResponse>(vehicle);
         }
 
@@ -66,7 +60,5 @@ namespace VehiclesManagement.Business.Services
             }
                 return _mapper.Map<List<VehicleResponse>>(vehicles);
         }
-
-        
     }
 }

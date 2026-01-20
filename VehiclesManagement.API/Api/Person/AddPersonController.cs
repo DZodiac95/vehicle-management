@@ -14,6 +14,7 @@ namespace VehiclesManagement.API.Api.Person
 
         [Authorize]
         [HttpPost]
+        [ProducesResponseType(typeof(PersonResponse), StatusCodes.Status200OK)]
         public async Task<ActionResult<PersonResponse>> AddPerson([FromBody]AddPersonRequest person)
         {
             var addedPerson = await _personService.AddPerson(person);
