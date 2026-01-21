@@ -10,5 +10,6 @@ namespace VehiclesManagement.Business.Services
         Task DeletePerson(Guid personId);
         Task<List<PersonResponse>> GetPersons();
         Task<PersonResponse> GetPersonById(Guid personId);
+        Task<List<PersonResponse>> SearchPerson(string input);
     }
 }

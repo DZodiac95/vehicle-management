@@ -6,6 +6,7 @@ using VehiclesManagement.Contract.Requests.Person;
 using VehiclesManagement.Contract.Responses;
 using VehiclesManagement.Contract.Validators;
 using VehiclesManagement.Persistence.Models;
+using VehiclesManagement.Repository.Implementations;
 using VehiclesManagement.Repository.Interfaces;
 
 namespace VehiclesManagement.Business.Services
@@ -70,6 +71,18 @@ namespace VehiclesManagement.Business.Services
         {
             var person = await _personRepository.GetByIdAsync(personId) ?? throw new PersonNotFoundException("Person not found!");
             return _mapper.Map<PersonResponse>(person);
+        }
+
+        public async Task<List<PersonResponse>> SearchPerson(string name)
+        {
+            if (!string.IsNullOrEmpty(name) && !string.IsNullOrWhiteSpace(name))
+            {
+                var persons = _personRepository.SearchPerson(name);
+                var responses = _mapper.Map<List<PersonResponse>>(persons);
+                return responses;
+            }
+
+            return [];
         }
     }
 }

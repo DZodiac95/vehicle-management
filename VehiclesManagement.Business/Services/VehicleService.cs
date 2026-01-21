@@ -81,14 +81,15 @@ namespace VehiclesManagement.Business.Services
 
         public async Task<List<VehicleResponse>> SearchVehicles(string input)
         {
-            var vehicles = await _vehicleRepository.GetAllAsync();
             if(!string.IsNullOrEmpty(input) && !string.IsNullOrWhiteSpace(input))
             {
-                vehicles = _vehicleRepository.SearchVehicles(input);
+                var vehicles = _vehicleRepository.SearchVehicles(input);
+                var responses = _mapper.Map<List<VehicleResponse>>(vehicles);
+                AddPersonAndVehicleTypeName(responses);
+                return responses;
             }
-            var responses = _mapper.Map<List<VehicleResponse>>(vehicles);
-            AddPersonAndVehicleTypeName(responses);
-            return responses;
+
+            return [];
         }
 
         //TODO: Refactor this to other approach instead of manually adding value like this.

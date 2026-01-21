@@ -20,6 +20,10 @@ export class PersonService{
         return this.http.get<Person>(`${this.baseUrl}/${id}`);
     }
 
+    search(name: string): Observable<Person[]> {
+            return this.http.get<Person[]>(`${this.baseUrl}/search/${name}`);
+        }
+
     add(request: AddPerson): Observable<void> {
         return this.http.post<void>(this.baseUrl, request);
     }

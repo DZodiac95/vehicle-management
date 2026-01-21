@@ -24,11 +24,22 @@
   </table>
 
   <div class="row">
+    <div class="mb-3 row">
+      <div class="col">
+        <input name="searchText" class="form-control" type="text" [(ngModel)]="searchText" placeholder="Search person by name"/>
+      </div>
+      <div class="col">
+        <input class="btn btn-info" type="button" value="Search" (click)="searchPerson()"/>
+      </div>
+    </div>
+    <div class="mb-3">
+      <input class="btn btn-secondary" type="button" value="Reset search results" (click)="getAllPerson()"/>
+    </div>
     <div class="mb-3">
       <input class="btn btn-primary" type="button" value="Add new Person" (click)="goToAddPerson()"/>
     </div>
     <div class="mb-3">
-      <input class="btn btn-success" type="button" value="Go to Vehicle" (click)="goToVehicle()"/>
+      <input class="btn btn-success" type="button" value="Go to Vehicle list" (click)="goToVehicle()"/>
     </div>
   </div>
 </div>
