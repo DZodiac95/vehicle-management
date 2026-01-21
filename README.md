@@ -37,8 +37,8 @@ This project was developed using the following tools/framework:
 }
 ```
 
-4. After changing the above properties, you can now start the app. Press `Ctrl + F5` to run the app without debugger. Visual Studio runs the app and opens your default browser.
-5. You can also run the app using debugger. Choose a debug profile that you want `(http/https/IIS Express)` and press `F5`. Visual Studio will also run the app and open your default browser.
+4. After changing the above properties, you can now start the Api. Press `Ctrl + F5` to run the Api without debugger. Visual Studio runs the Api.
+5. You can also run the Api using debugger. Choose a debug profile that you want `(http/https/IIS Express)` and press `F5`. Visual Studio will also run the Api.
 6. Navigate to VehiclesManagement project, and vehicle-management. Open command promt and install Angular packages by running the command `npm install`.
 7. To run and build the UI, use the command `ng serve`. The URL will be `http://localhost:4200`
 

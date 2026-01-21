@@ -8,6 +8,8 @@ namespace VehiclesManagement.Contract.Validators
         public UpdateVehicleValidator()
         {
             RuleFor(vehicle => vehicle.vehicleLicensePlate).ValidVehicleLicensePlate();
+            RuleFor(vehicle => vehicle.vehicleTypeId).NotEmpty().NotNull();
+            RuleFor(vehicle => vehicle.personId).NotEmpty().NotNull();
         }
     }
 
@@ -16,6 +18,8 @@ namespace VehiclesManagement.Contract.Validators
         public AddVehicleValidator()
         {
             RuleFor(vehicle => vehicle.vehicleLicensePlate).ValidVehicleLicensePlate();
+            RuleFor(vehicle => vehicle.vehicleTypeId).NotEmpty().NotNull();
+            RuleFor(vehicle => vehicle.personId).NotEmpty().NotNull();
         }
     }
 }

@@ -66,6 +66,9 @@ export class VehicleDetailComponent implements OnInit{
                 vehicleTypeId: this.vehicleTypeId, 
                 vehicleLicensePlate: this.licensePlate}).subscribe(() => {
                 this.backToVehicle();
+            }, 
+            (error) => {
+                alert(error.error);
             });
         }
     }

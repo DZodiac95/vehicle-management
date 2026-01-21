@@ -32,6 +32,9 @@ export class PersonDetailComponent implements OnInit{
         }else{
             this.personService.add({personName: this.name}).subscribe(() => {
                 this.backToPerson();
+            }, 
+            (error) => {
+                alert(error.error);
             });
         }
     }

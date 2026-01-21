@@ -11,7 +11,8 @@ namespace VehiclesManagement.Contract.Validators
                 .NotEmpty()
                 .NotNull()
                 .Must(name => !name.Any(char.IsNumber))
-                .WithMessage("Person name must not contain number!");
+                .WithMessage("Person name must not contain number!")
+                .MaximumLength(100);
         }
     }
 
